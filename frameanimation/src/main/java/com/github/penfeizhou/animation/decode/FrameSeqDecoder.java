@@ -280,6 +280,17 @@ public abstract class FrameSeqDecoder<R extends Reader, W extends Writer> {
     }
 
     /**
+     * @return true if a finite-loop animation has played all of its loops and
+     * stopped on its own. Returns false for an animation that is still running,
+     * was stopped externally (e.g. by visibility/lifecycle changes), or loops
+     * forever. Lets callers tell "stopped because it finished" apart from
+     * "stopped because something stopped it".
+     */
+    public boolean isFinished() {
+        return finished;
+    }
+
+    /**
      * @return Loop Count defined in file
      */
     protected abstract int getLoopCount();
